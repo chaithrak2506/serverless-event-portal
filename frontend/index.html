@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Registration Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎉 Event Registration Portal</h1>
+            <p>Register for our upcoming event</p>
+        </div>
+
+        <form id="registrationForm" class="registration-form">
+            <div class="form-group">
+                <label for="name">Full Name *</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address *</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Phone Number *</label>
+                <input type="tel" id="phone" name="phone" required>
+            </div>
+
+            <div class="form-group">
+                <label for="company">Company</label>
+                <input type="text" id="company" name="company">
+            </div>
+
+            <div class="form-group">
+                <label for="eventDate">Preferred Event Date *</label>
+                <select id="eventDate" name="eventDate" required>
+                    <option value="">Select a date</option>
+                    <option value="2024-06-15">June 15, 2024</option>
+                    <option value="2024-07-20">July 20, 2024</option>
+                    <option value="2024-08-10">August 10, 2024</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="ticketType">Ticket Type *</label>
+                <select id="ticketType" name="ticketType" required>
+                    <option value="">Select ticket type</option>
+                    <option value="basic">Basic - $29</option>
+                    <option value="pro">Pro - $79</option>
+                    <option value="enterprise">Enterprise - $199</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>
+                    <input type="checkbox" id="terms" name="terms" required>
+                    I agree to the terms and conditions *
+                </label>
+            </div>
+
+            <button type="submit" class="submit-btn">Register Now</button>
+        </form>
+
+        <div id="successMessage" class="success-message" style="display: none;">
+            <h2>✅ Registration Successful!</h2>
+            <p>Thank you for registering. You'll receive a confirmation email shortly.</p>
+            <button onclick="resetForm()">Register Another</button>
+        </div>
+
+        <div id="errorMessage" class="error-message" style="display: none;">
+            <p id="errorText"></p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
