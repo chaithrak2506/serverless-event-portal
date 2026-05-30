@@ -1,7 +1,5 @@
 // API Gateway URL (we'll update this after deployment)
-const API_URL = 'https://your-api-gateway-url/registrations';
-
-document.getElementById('registrationForm').addEventListener('submit', async (e) => {
+const API_URL = 'https://dvh7fk06t8.execute-api.ap-south-1.amazonaws.com/prod/registrations';document.getElementById('registrationForm').addEventListener('submit', async (e) => {
     e.preventDefault();
 
     // Get form data

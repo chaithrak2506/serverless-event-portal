@@ -9,16 +9,23 @@ dynamodb = boto3.resource('dynamodb')
 table = dynamodb.Table('EventRegistrations')
 
 def lambda_handler(event, context):
-    """
-    Handle event registration requests
-    Supports POST for new registrations and GET for retrieving registrations
-    """
-    
     print(f"Received event: {json.dumps(event)}")
     
     try:
-        # Get HTTP method
-        http_method = event.get('httpMethod', 'POST')
+        # Support both API Gateway v1 and v2
+        http_method = event.get('httpMethod') or event.get('requestContext', {}).get('http', {}).get('method', 'POST')
+        
+        # Handle CORS preflight
+        if http_method == 'OPTIONS':
+            return {
+                'statusCode': 200,
+                'headers': {
+                    'Access-Control-Allow-Origin': '*',
+                    'Access-Control-Allow-Methods': 'GET,POST,OPTIONS',
+                    'Access-Control-Allow-Headers': 'Content-Type'
+                },
+                'body': ''
+            }
         
         if http_method == 'POST':
             return handle_registration(event)
@@ -49,6 +56,7 @@ def handle_registration(event):
         registration_id = str(uuid.uuid4())
         
         registration = {
+            'registration_id': registration_id,
             'registrationId': registration_id,
             'name': body['name'],
             'email': body['email'],
@@ -105,24 +113,25 @@ def get_registrations(event):
 
 
 def success_response(status_code, body):
-    """Return success response"""
     return {
         'statusCode': status_code,
         'headers': {
             'Content-Type': 'application/json',
-            'Access-Control-Allow-Origin': '*'
+            'Access-Control-Allow-Origin': '*',
+            'Access-Control-Allow-Methods': 'GET,POST,OPTIONS',
+            'Access-Control-Allow-Headers': 'Content-Type'
         },
         'body': json.dumps(body)
     }
 
-
 def error_response(status_code, message):
-    """Return error response"""
     return {
         'statusCode': status_code,
         'headers': {
             'Content-Type': 'application/json',
-            'Access-Control-Allow-Origin': '*'
+            'Access-Control-Allow-Origin': '*',
+            'Access-Control-Allow-Methods': 'GET,POST,OPTIONS',
+            'Access-Control-Allow-Headers': 'Content-Type'
         },
         'body': json.dumps({'error': message})
     }
